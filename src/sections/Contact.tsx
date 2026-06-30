@@ -176,7 +176,7 @@ export const Contact = () => {
               <div className="glass-card p-4 rounded-2xl hover:-translate-y-1 transition-all duration-300">
                 <Mail className="w-6 h-6 text-[#3525cd] mb-2" />
                 <h4 className="text-lg font-bold">Email Us</h4>
-                <p className="text-slate-600 text-sm">thinkstacktechnologies@gmail.com</p>
+                <p className="text-slate-600 text-sm break-all">thinkstacktechnologies@gmail.com</p>
               </div>
               <div className="glass-card p-4 rounded-2xl hover:-translate-y-1 transition-all duration-300">
                 <Phone className="w-6 h-6 text-[#3525cd] mb-2" />
