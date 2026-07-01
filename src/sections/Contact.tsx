@@ -104,6 +104,7 @@ export const Contact = () => {
   }, []);
 
   return (
+    <>
     <section id="contact" className="relative pt-20 pb-32 overflow-hidden bg-[#f8f9ff] text-[#0b1c30]">
       <style>{`
         .blueprint-grid {
@@ -352,6 +353,7 @@ export const Contact = () => {
           </div>
         </div>
       </div>
+    </section>
 
       {/* Schedule Call Modal */}
       {isScheduleModalOpen && (
@@ -405,8 +407,6 @@ export const Contact = () => {
            </div>
         </div>
       )}
-    </section>
+    </>
   );
 };
-
-// Invisible change to trigger deployment

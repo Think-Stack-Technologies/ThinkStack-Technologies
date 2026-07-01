@@ -27,8 +27,8 @@ export const Reviews = () => {
         </motion.div>
       </div>
 
-      {/* Infinite Marquee Slider */}
-      <div className="py-8 md:py-12 relative overflow-hidden flex pb-10">
+      {/* Infinite Marquee Slider (Desktop) */}
+      <div className="hidden md:flex py-8 relative overflow-hidden pb-10">
         <motion.div
           className="flex gap-8 whitespace-nowrap px-4"
           animate={{ x: ["0%", "-50%"] }}
@@ -48,6 +48,18 @@ export const Reviews = () => {
             </div>
           ))}
         </motion.div>
+      </div>
+
+      {/* Swipeable Slider (Mobile) */}
+      <div className="flex md:hidden py-8 px-4 gap-4 overflow-x-auto snap-x snap-mandatory pb-10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+        {REVIEWS.map((review, index) => (
+          <div 
+            key={`${review.id}-mobile-${index}`} 
+            className="w-[85vw] shrink-0 whitespace-normal snap-center"
+          >
+            <ReviewCard {...review} />
+          </div>
+        ))}
       </div>
     </section>
   );

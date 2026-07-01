@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 interface ReviewCardProps {
   name: string;
@@ -25,12 +26,21 @@ export const ReviewCard = ({
   helpfulCount,
   appName,
 }: ReviewCardProps) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+
   return (
-    <div className="group w-full h-full min-h-[300px] [perspective:1000px] cursor-pointer">
-      <div className="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-sm rounded-2xl">
+    <div 
+      className="w-full h-full cursor-pointer [perspective:1000px]"
+      onClick={() => setIsFlipped(!isFlipped)}
+      onMouseEnter={() => setIsFlipped(true)}
+      onMouseLeave={() => setIsFlipped(false)}
+    >
+      <div 
+        className={`relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] shadow-sm rounded-2xl ${isFlipped ? '[transform:rotateY(180deg)]' : ''}`}
+      >
         
         {/* Front Face */}
-        <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-white p-6 rounded-2xl border border-slate-100 flex flex-col">
+        <div className="w-full h-full [backface-visibility:hidden] bg-white p-6 rounded-2xl border border-slate-100 flex flex-col min-h-[300px]">
           {/* Header: Avatar, Name */}
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-4">
@@ -47,7 +57,7 @@ export const ReviewCard = ({
               </div>
             </div>
             {/* Flip Icon Indicator */}
-            <div className="text-slate-300 opacity-50 group-hover:opacity-100 transition-opacity">
+            <div className={`text-slate-300 transition-opacity ${isFlipped ? 'opacity-100' : 'opacity-50'}`}>
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
               </svg>
@@ -62,11 +72,17 @@ export const ReviewCard = ({
           {/* Footer: Helpful Actions */}
           <div className="mt-6 pt-5 border-t border-slate-50">
             <p className="text-slate-500 text-sm mb-3">{helpfulCount} people found this review helpful</p>
-            <div className="flex items-center gap-4 text-sm text-slate-700">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-sm text-slate-700">
               <span>Did you find this helpful?</span>
               <div className="flex gap-2">
-                <button className="px-4 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors font-medium">Yes</button>
-                <button className="px-4 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors font-medium">No</button>
+                <button 
+                  className="px-4 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors font-medium"
+                  onClick={(e) => e.stopPropagation()}
+                >Yes</button>
+                <button 
+                  className="px-4 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors font-medium"
+                  onClick={(e) => e.stopPropagation()}
+                >No</button>
               </div>
             </div>
           </div>
@@ -74,7 +90,7 @@ export const ReviewCard = ({
 
         {/* Back Face */}
         <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-200 flex flex-col items-center justify-center text-center shadow-inner">
-          <div className={`w-20 h-20 rounded-full flex items-center justify-center text-white font-bold text-4xl shadow-lg mb-6 transform scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-500 delay-300 ${!avatar ? bgColor : "bg-slate-200"}`}>
+          <div className={`w-20 h-20 rounded-full flex items-center justify-center text-white font-bold text-4xl shadow-lg mb-6 transform scale-75 opacity-0 transition-all duration-500 delay-300 ${isFlipped ? 'scale-100 opacity-100' : ''} ${!avatar ? bgColor : "bg-slate-200"}`}>
             {avatar ? (
               <img src={avatar} alt={name} className="w-full h-full object-cover rounded-full" onError={(e) => (e.currentTarget.style.display = 'none')} />
             ) : (

@@ -93,9 +93,11 @@ export const Navbar = () => {
                   {link.label}
                 </Link>
               ))}
-              <Button variant="primary" className="w-full justify-center" icon>
-                Let's Work Together
-              </Button>
+              <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button variant="primary" className="w-full justify-center" icon>
+                  Let's Work Together
+                </Button>
+              </a>
             </nav>
           </motion.div>
         )}
