@@ -3,6 +3,7 @@ import { Hero } from "@/sections/Hero";
 import { FeaturedProjects } from "@/sections/FeaturedProjects";
 import { ClientLogos } from "@/sections/ClientLogos";
 import { Process } from "@/sections/Process";
+import { Pricing } from "@/sections/Pricing";
 import { Reviews } from "@/sections/Reviews";
 import { Services } from "@/sections/Services";
 import { Technologies } from "@/sections/Technologies";
@@ -19,6 +20,7 @@ export default function Home() {
       <Hero />
       <ClientLogos />
       <FeaturedProjects />
+      <Pricing />
       <Process />
       <Reviews />
       <Services />
