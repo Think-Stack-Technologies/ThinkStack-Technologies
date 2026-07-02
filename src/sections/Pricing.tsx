@@ -425,7 +425,7 @@ export const Pricing = () => {
                     className="w-full bg-green-50 text-green-600 border border-green-200 py-3 rounded-xl font-bold text-[15px] hover:bg-green-100 transition-colors flex justify-center items-center gap-2"
                   >
                     <PhoneCall className="w-4 h-4" />
-                    Call Owner Directly
+                    Call 9921139448
                   </a>
                 </form>
               )}
