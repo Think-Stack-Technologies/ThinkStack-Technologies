@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import React, { useRef, useState } from "react";
+import { X, Loader2, PhoneCall, CheckCircle2, AlertCircle } from "lucide-react";
 
 const MagneticButton = ({ children, className = "", onClick }: { children: React.ReactNode, className?: string, onClick?: () => void }) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -41,7 +42,39 @@ const MagneticButton = ({ children, className = "", onClick }: { children: React
 };
 
 export const Pricing = () => {
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", company: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          message: `[Package Selected: ${selectedPackage}]\n\n${formData.message}`
+        })
+      });
+      if (res.ok) {
+        setStatus("success");
+        setTimeout(() => {
+          setSelectedPackage(null);
+          setStatus("idle");
+          setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+        }, 3000);
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      setStatus("error");
+    }
+  };
+
   return (
+    <>
     <section id="pricing" className="relative pt-40 pb-20 overflow-hidden bg-[#fbf8fc] text-[#1b1b1e]">
       <style>{`
         .pricing-blueprint-grid {
@@ -143,7 +176,7 @@ export const Pricing = () => {
             </div>
             <div className="mb-10">
               <div className="flex items-baseline gap-1">
-                <span className="text-4xl md:text-5xl font-bold text-[#031635]">₹29,999</span>
+                <span className="text-4xl md:text-5xl font-bold text-[#031635]">₹15,000</span>
                 <span className="text-[10px] font-semibold text-[#75777f] tracking-widest uppercase">/ PROJECT START</span>
               </div>
             </div>
@@ -155,7 +188,7 @@ export const Pricing = () => {
                 </li>
               ))}
             </ul>
-            <MagneticButton className="w-full py-4 bg-[#e9e7eb] text-[#031635] font-bold rounded-xl border border-[#031635]/5 hover:bg-[#031635] hover:text-white transition-all duration-300">
+            <MagneticButton onClick={() => setSelectedPackage("Launch (₹15,000)")} className="w-full py-4 bg-[#e9e7eb] text-[#031635] font-bold rounded-xl border border-[#031635]/5 hover:bg-[#031635] hover:text-white transition-all duration-300">
               Get Started
             </MagneticButton>
           </motion.div>
@@ -177,7 +210,7 @@ export const Pricing = () => {
             </div>
             <div className="mb-10">
               <div className="flex items-baseline gap-1">
-                <span className="text-4xl md:text-5xl font-bold text-[#031635]">₹79,999</span>
+                <span className="text-4xl md:text-5xl font-bold text-[#031635]">₹20,000</span>
                 <span className="text-[10px] font-semibold text-[#75777f] tracking-widest uppercase">/ PROJECT START</span>
               </div>
             </div>
@@ -193,7 +226,7 @@ export const Pricing = () => {
                 </li>
               ))}
             </ul>
-            <MagneticButton className="w-full py-4 bg-gradient-to-br from-[#0058be] to-[#031635] text-white font-bold rounded-xl shadow-xl shadow-[#0058be]/30 hover:shadow-[#0058be]/40">
+            <MagneticButton onClick={() => setSelectedPackage("Growth (₹20,000)")} className="w-full py-4 bg-gradient-to-br from-[#0058be] to-[#031635] text-white font-bold rounded-xl shadow-xl shadow-[#0058be]/30 hover:shadow-[#0058be]/40">
               Let's Build Together
             </MagneticButton>
           </motion.div>
@@ -222,7 +255,7 @@ export const Pricing = () => {
                 </li>
               ))}
             </ul>
-            <MagneticButton className="w-full py-4 bg-[#031635] text-white font-bold rounded-xl hover:bg-[#0058be] shadow-lg shadow-[#031635]/10">
+            <MagneticButton onClick={() => setSelectedPackage("Enterprise (Custom)")} className="w-full py-4 bg-[#031635] text-white font-bold rounded-xl hover:bg-[#0058be] shadow-lg shadow-[#031635]/10">
               Book Consultation
             </MagneticButton>
           </motion.div>
@@ -293,5 +326,113 @@ export const Pricing = () => {
       </motion.div>
 
     </section>
+
+      {/* Package Selection Modal */}
+      <AnimatePresence>
+        {selectedPackage && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedPackage(null)}
+              className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-lg bg-white rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                onClick={() => setSelectedPackage(null)}
+                className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 bg-slate-50 hover:bg-slate-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="mb-6">
+                <span className="inline-block px-3 py-1 bg-blue-50 text-blue-600 text-xs font-bold tracking-wider rounded-full uppercase mb-3">
+                  Selected Package
+                </span>
+                <h3 className="text-2xl font-bold text-slate-900">{selectedPackage}</h3>
+                <p className="text-slate-500 text-sm mt-2">
+                  Fill out the form below to get started, or call us directly.
+                </p>
+              </div>
+
+              {status === "success" ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center py-10 text-center"
+                >
+                  <div className="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4">
+                    <CheckCircle2 className="w-8 h-8" />
+                  </div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Request Sent Successfully!</h4>
+                  <p className="text-slate-600">
+                    We have received your details for the {selectedPackage} package. Our team will contact you shortly.
+                  </p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {status === "error" && (
+                    <div className="p-4 bg-red-50 text-red-600 rounded-xl flex items-start gap-3 text-sm">
+                      <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
+                      <p>Something went wrong. Please try again or call us directly.</p>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="name" className="text-sm font-bold text-slate-700 ml-1">Full Name <span className="text-red-500">*</span></label>
+                      <input id="name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} required disabled={status === "loading"} className="w-full mt-1.5 bg-[#eff4ff] border border-slate-300/50 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#3525cd] outline-none transition-all focus:bg-white" placeholder="John Doe" />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="text-sm font-bold text-slate-700 ml-1">Phone Number <span className="text-red-500">*</span></label>
+                      <input id="phone" type="tel" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} required disabled={status === "loading"} className="w-full mt-1.5 bg-[#eff4ff] border border-slate-300/50 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#3525cd] outline-none transition-all focus:bg-white" placeholder="+91 9921139448" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="email" className="text-sm font-bold text-slate-700 ml-1">Email Address <span className="text-red-500">*</span></label>
+                    <input id="email" type="email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} required disabled={status === "loading"} className="w-full mt-1.5 bg-[#eff4ff] border border-slate-300/50 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#3525cd] outline-none transition-all focus:bg-white" placeholder="john@company.com" />
+                  </div>
+
+                  <div>
+                    <label htmlFor="company" className="text-sm font-bold text-slate-700 ml-1">Company / Project Name</label>
+                    <input id="company" value={formData.company} onChange={(e) => setFormData({...formData, company: e.target.value})} disabled={status === "loading"} className="w-full mt-1.5 bg-[#eff4ff] border border-slate-300/50 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#3525cd] outline-none transition-all focus:bg-white" placeholder="e.g., Think Stack Tech" />
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="text-sm font-bold text-slate-700 ml-1">Additional Requirements <span className="text-red-500">*</span></label>
+                    <textarea id="message" value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} required disabled={status === "loading"} className="w-full mt-1.5 bg-[#eff4ff] border border-slate-300/50 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#3525cd] outline-none transition-all focus:bg-white min-h-[100px] resize-y" placeholder="Tell us about your project requirements..." />
+                  </div>
+
+                  <button type="submit" disabled={status === "loading"} className="w-full bg-[#031635] text-white py-4 rounded-xl font-bold text-[15px] hover:bg-[#0058be] transition-colors disabled:opacity-70 flex justify-center items-center gap-2 mt-2 shadow-lg shadow-[#031635]/10">
+                    {status === "loading" ? <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</> : "Send Request"}
+                  </button>
+
+                  <div className="relative flex items-center py-2">
+                    <div className="flex-grow border-t border-slate-200"></div>
+                    <span className="shrink-0 px-4 text-slate-400 text-sm">OR</span>
+                    <div className="flex-grow border-t border-slate-200"></div>
+                  </div>
+
+                  <a 
+                    href="tel:+919921139448"
+                    className="w-full bg-green-50 text-green-600 border border-green-200 py-3 rounded-xl font-bold text-[15px] hover:bg-green-100 transition-colors flex justify-center items-center gap-2"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    Call Owner Directly
+                  </a>
+                </form>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
