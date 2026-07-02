@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Think Stack Technologies",
   },
   description: "Think Stack Technologies is a premier software agency specializing in scalable web applications, mobile apps, SaaS platforms, and enterprise digital solutions.",
-  keywords: ["Software Development", "App Development", "Web Development", "SaaS", "Think Stack Technologies", "Digital Agency", "IT Solutions"],
+  keywords: ["Freelance Web Developer", "Freelance App Developer", "Freelance Software Engineer", "Hire Freelancer", "Software Development", "App Development", "Web Development", "SaaS", "Think Stack Technologies", "Digital Agency", "IT Solutions"],
   authors: [{ name: "Think Stack Technologies" }],
   creator: "Think Stack Technologies",
   openGraph: {
