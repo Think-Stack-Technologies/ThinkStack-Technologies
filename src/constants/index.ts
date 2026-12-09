@@ -9,6 +9,23 @@ export const NAV_LINKS = [
 
 export const FEATURED_PROJECTS = [
   {
+    id: 14,
+    title: "IJREK",
+    category: "Academic Journal Website",
+    image: "/images/ijrek-new-screenshot.jpg",
+    description: "International Journal of Research, Exploration & Knowledge — a double-blind peer-reviewed, open-access scholarly publishing platform with Crossref DOI integration.",
+    features: [
+      "Double-Blind Peer Review",
+      "Crossref DOI Integration",
+      "Manuscript Submission Portal",
+      "Open Access Archives"
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind"],
+    link: "https://ijrek.org",
+    github: "#",
+    color: "from-blue-800 to-slate-900"
+  },
+  {
     id: 1,
     title: "PayEcho",
     category: "Finance App",
@@ -111,6 +128,17 @@ export const FEATURED_PROJECTS = [
     color: "from-green-800 to-emerald-950"
   },
   {
+    id: 13,
+    title: "E-commerce Website",
+    category: "Web App",
+    image: "/ecommerce-website.png",
+    description: "Modern online shopping website with responsive UI and product management features.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: "file:///C:/Users/scs/Desktop/amazon/index.html",
+    github: "https://github.com/sangitafunde/amazon-project",
+    color: "from-purple-600 to-indigo-700"
+  },
+  {
     id: 7,
     title: "EMI & Expense Manager",
     category: "Finance App",
@@ -120,6 +148,23 @@ export const FEATURED_PROJECTS = [
     link: "https://play.google.com/store/apps/details?id=com.emiexpense.app&pcampaignid=web_share",
     github: "#",
     color: "from-indigo-500 to-blue-600"
+  },
+  {
+    id: 15,
+    title: "Splitvers",
+    category: "Finance App",
+    image: "/images/splitvers-new-screenshot.jpg",
+    description: "Easy Bill Splitter & group expense tracker with flexible splitting modes, smart debt simplification, in-app expense chat, and real-time cloud sync.",
+    features: [
+      "Flexible Bill Splitting",
+      "Smart Debt Simplification",
+      "In-App Expense Chat",
+      "Real-Time Cloud Sync"
+    ],
+    tags: ["Android", "Kotlin", "Firebase"],
+    link: "https://splitvers.com",
+    github: "#",
+    color: "from-emerald-600 to-teal-700"
   },
   {
     id: 8,
@@ -218,8 +263,8 @@ export const SERVICES = [
 ];
 
 export const ABOUT_STATS = [
-  { label: "Projects Delivered", value: "12+" },
-  { label: "Happy Clients", value: "1.5K" },
+  { label: "Projects Delivered", value: "14+" },
+  { label: "Happy Clients", value: "2.5K" },
   { label: "Team Members", value: "8+" },
   { label: "Satisfaction", value: "99%" },
 ];

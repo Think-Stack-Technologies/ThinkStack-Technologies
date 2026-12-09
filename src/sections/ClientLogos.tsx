@@ -32,7 +32,7 @@ export const ClientLogos = () => {
 
           {/* Stat 1 */}
           <div className="text-center w-[120px] lg:w-auto">
-            <p className={`text-3xl md:text-4xl font-black tracking-tight mb-1 ${statsActive ? 'text-white' : 'text-[#0F172A]'}`}>12+</p>
+            <p className={`text-3xl md:text-4xl font-black tracking-tight mb-1 ${statsActive ? 'text-white' : 'text-[#0F172A]'}`}>14+</p>
             <p className={`text-[10px] md:text-xs uppercase tracking-[0.1em] font-bold ${statsActive ? 'text-[#F8FAFC]' : 'text-[#2563EB]'}`}>Apps & Web</p>
           </div>
           
@@ -40,7 +40,7 @@ export const ClientLogos = () => {
           
           {/* Stat 2 */}
           <div className="text-center w-[120px] lg:w-auto">
-            <p className={`text-3xl md:text-4xl font-black tracking-tight mb-1 ${statsActive ? 'text-white' : 'text-[#0F172A]'}`}>1.5K</p>
+            <p className={`text-3xl md:text-4xl font-black tracking-tight mb-1 ${statsActive ? 'text-white' : 'text-[#0F172A]'}`}>2.5K</p>
             <p className={`text-[10px] md:text-xs uppercase tracking-[0.1em] font-bold ${statsActive ? 'text-[#F8FAFC]' : 'text-[#2563EB]'}`}>Happy Clients</p>
           </div>
           
@@ -59,7 +59,7 @@ export const ClientLogos = () => {
           
           {/* Stat 4 */}
           <div className="text-center w-[120px] lg:w-auto">
-            <p className={`text-3xl md:text-4xl font-black tracking-tight mb-1 ${statsActive ? 'text-white' : 'text-[#0F172A]'}`}>2000+</p>
+            <p className={`text-3xl md:text-4xl font-black tracking-tight mb-1 ${statsActive ? 'text-white' : 'text-[#0F172A]'}`}>5000+</p>
             <p className={`text-[10px] md:text-xs uppercase tracking-[0.1em] font-bold ${statsActive ? 'text-[#F8FAFC]' : 'text-[#2563EB]'}`}>Downloads</p>
           </div>
         </div>
